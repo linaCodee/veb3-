@@ -15,8 +15,12 @@
           <input type="text" id="title" name="title" th:value="${book!=null ? book.title : ''}" placeholder="You must enter a book title">
         </div>
         <div class="form-group">
-          <label for="genre">Genre</label>
-          <input type="text" id="genre" name="genre" th:value="${book!=null ? book.genre : ''}" placeholder="You must enter a book genre">
+          <label for="genreId">Genre</label>
+<!--          <input type="text" id="genre" name="genre" th:value="${book!=null ? book.genre : ''}" placeholder="You must enter a book genre">-->
+          <select id="genreId" name="genreId">
+            <option th:each="g : ${genres}"
+                th:value="${g.id}" th:text="${g.getName()}" th:selected="${book?.genre==g}"></option>
+          </select>
         </div>
         <div class="form-group">
           <label for="averageRating">Average rating:</label>
@@ -29,12 +33,12 @@
         <div class="form-group">
           <label for="authorId">Author</label>
 
-          <select name="authorId" multiple size="5" id="authorId">
+          <select name="authorId" id="authorId"> <!--multiple size="5"-->
             <option
                     th:each="a:${authors}"
                     th:text="${a.getName}+' '+${a.getSurname}"
                     th:value="${a.id}"
-
+                    th:selected="${book?.author==a}"
             >
             </option>
           </select>

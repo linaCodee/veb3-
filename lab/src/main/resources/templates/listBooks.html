@@ -31,17 +31,28 @@
   <h1>Welcome to our Book Reservation App</h1>
 </header>
 <main>
-  <h2>Recently viewed:</h2>
-  <li th:each="lastViewedBook : ${lastVisitedBooks}"
-      th:text="'Title: ' + ${lastViewedBook.title} + ', Genre: ' + ${lastViewedBook.genre} + ', Rating: ' + ${lastViewedBook.averageRating}">
-  </li>
+<!--  <h2>Recently viewed:</h2>-->
+<!--  <li th:each="lastViewedBook : ${lastVisitedBooks}"-->
+<!--      th:text="'Title: ' + ${lastViewedBook.title} + ', Genre: ' + ${lastViewedBook.genre} + ', Rating: ' + ${lastViewedBook.averageRating}">-->
+<!--  </li>-->
 
   <form th:action="@{/books}" th:method="GET">
+<!--    <label>-->
+<!--      <input type="text" th:value="${title}" name="title" placeholder="Search book by title">-->
+<!--    </label>-->
+<!--    <label>-->
+<!--      <input type="text" th:value="${rating}" name="rating" placeholder="Search book by rating">-->
+<!--    </label>-->
     <label>
-      <input type="text" th:value="${title}" name="title" placeholder="Search book by title">
-    </label>
-    <label>
-      <input type="text" th:value="${rating}" name="rating" placeholder="Search book by rating">
+<!--        <select id="authorId" name="authorId">-->
+<!--            <option value="">Select Author</option>-->
+<!--            <option th:each="author : ${authors}"-->
+<!--                    th:value="${author.id}"-->
+<!--                    th:text="${author.name} + ' ' + ${author.surname}"-->
+<!--                    th:selected="${authorId} == ${author.id}">-->
+<!--            </option>        -->
+<!--        </select>-->
+      <input type="text" th:value="${authorId}" name="authorId" placeholder="Search books by author id">
     </label>
     <br>
     <button type="submit">Search</button>
@@ -51,7 +62,7 @@
   <div th:each="book : ${books}" style="display:flex; justify-content: space-between; align-items: center; padding:10px; border:1px solid #ddd; border-radius:5px; margin:5px 0;" >
     <div style="flex-grow: 1;">
 <!--      <p th:id="${book.getId()}" th:value="${book.title}" th:text="'Title: '+${book.getTitle()}+', Genre:' + ${book.getGenre()}+', Rating: '+${book.getAverageRating()}+', Author: '+${book.getAuthor().getName()}+' '+${book.getAuthor().getSurname()}+', Date: '+${book.getDateCreated()}"></p><br/>-->
-      <p th:id="${book.getId()}" th:value="${book.title}" th:text="'Title: '+${book.getTitle()}+', Genre:' + ${book.getGenre()}+', Rating: '+${book.getAverageRating()}+', Author: '+${book.getAuthor().getName()}+' '+${book.getAuthor().getSurname()}"></p><br/>
+      <p th:id="${book.getId()}" th:value="${book.title}" th:text="'Title: '+${book.getTitle()}+', Genre: ' + ${book.getGenre().getName()}+', Rating: '+${book.getAverageRating()}+', Author: '+${book.getAuthor().getName()}+' '+${book.getAuthor().getSurname()}"></p><br/>
     </div>
     <div style="align-items: center; flex-shrink: 0; display: flex; gap: 5px">
     <form th:action="@{/books/delete/{id}(id=${book.id})}" th:method="POST">

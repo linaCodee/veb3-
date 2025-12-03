@@ -1,5 +1,6 @@
 package mk.ukim.finki.wp.lab.model;
 
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -9,12 +10,15 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Data
-
+@Entity
 public class Book {
-
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String title;
-    private String genre;
+    @ManyToOne
+    private Genre genre;
+    @ManyToOne
     private Author author;
     private double averageRating;
     private LocalDate dateCreated;
@@ -69,11 +73,11 @@ public class Book {
         this.title = title;
     }
 
-    public String getGenre() {
+    public Genre getGenre() {
         return genre;
     }
 
-    public void setGenre(String genre) {
+    public void setGenre(Genre genre) {
         this.genre = genre;
     }
 
@@ -86,11 +90,9 @@ public class Book {
     }
 
     public Book() {
-        this.id=(long)(Math.random()*1000);
     }
 
-    public Book(String title, String genre, double averageRating,Author author) {
-        this.id=(long)(Math.random()*1000);
+    public Book(String title, Genre genre, double averageRating,Author author) {
         this.title = title;
         this.genre = genre;
         this.averageRating = averageRating;
